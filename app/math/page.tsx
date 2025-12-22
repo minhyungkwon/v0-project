@@ -94,16 +94,16 @@ export default function MathPage() {
       gradient="from-blue-100 via-cyan-100 to-sky-100"
     >
       {/* Progress Info */}
-      <Card className="mb-6 border-4 border-blue-300 bg-white">
-        <CardContent className="p-4">
+      <Card className="mb-4 sm:mb-6 border-4 border-blue-300 bg-white">
+        <CardContent className="p-3 sm:p-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
-                <Star className="h-5 w-5 text-yellow-500 fill-yellow-500" />
-                <span className="font-bold text-gray-700">{subProgress.xp} XP</span>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Star className="h-4 w-4 sm:h-5 sm:w-5 text-yellow-500 fill-yellow-500" />
+                <span className="font-bold text-sm sm:text-base text-gray-700">{subProgress.xp} XP</span>
               </div>
-              <div className="h-6 w-px bg-gray-300" />
-              <div className="text-sm">
+              <div className="h-4 sm:h-6 w-px bg-gray-300" />
+              <div className="text-xs sm:text-sm">
                 <span className="text-gray-600">문제:</span>{" "}
                 <span className="font-bold text-blue-600">
                   {currentIndex + 1} / {problems.length}
@@ -115,45 +115,47 @@ export default function MathPage() {
       </Card>
 
       {/* Question Card */}
-      <Card className="mb-6 border-4 border-blue-400 bg-gradient-to-br from-white to-blue-50 relative">
-        <CardContent className="p-8">
+      <Card className="mb-4 sm:mb-6 border-4 border-blue-400 bg-gradient-to-br from-white to-blue-50 relative">
+        <CardContent className="p-6 sm:p-8 lg:p-12">
           <div className="text-center">
             {currentProblem.isEmoji && currentProblem.visualization ? (
               <>
-                <div className="text-5xl mb-4 tracking-wider leading-relaxed">{currentProblem.visualization}</div>
-                <h2 className="text-2xl font-bold text-gray-800">{currentProblem.question}</h2>
+                <div className="text-3xl sm:text-4xl lg:text-5xl mb-3 sm:mb-4 tracking-wider leading-relaxed">
+                  {currentProblem.visualization}
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-800">{currentProblem.question}</h2>
               </>
             ) : (
-              <h2 className="text-5xl font-bold text-gray-800">{currentProblem.question}</h2>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800">{currentProblem.question}</h2>
             )}
           </div>
         </CardContent>
 
         {showFeedback && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/20 rounded-lg">
+          <div className="absolute inset-0 flex items-center justify-center bg-black/20 rounded-lg px-4">
             <Card
-              className={`border-4 ${isCorrect ? "border-green-400 bg-green-50" : "border-orange-400 bg-orange-50"}`}
+              className={`border-4 max-w-md w-full ${isCorrect ? "border-green-400 bg-green-50" : "border-orange-400 bg-orange-50"}`}
             >
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
+              <CardContent className="p-4 sm:p-6">
+                <div className="flex items-center gap-3 sm:gap-4">
                   {isCorrect ? (
                     <>
-                      <div className="flex items-center justify-center w-12 h-12 bg-green-500 rounded-full">
-                        <CheckCircle2 className="h-8 w-8 text-white" />
+                      <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-green-500 rounded-full">
+                        <CheckCircle2 className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-green-700">정답이에요!</p>
-                        <p className="text-green-600">+{currentProblem.xpReward} XP</p>
+                        <p className="text-xl sm:text-2xl font-bold text-green-700">정답이에요!</p>
+                        <p className="text-sm sm:text-base text-green-600">+{currentProblem.xpReward} XP</p>
                       </div>
                     </>
                   ) : (
                     <>
-                      <div className="flex items-center justify-center w-12 h-12 bg-orange-500 rounded-full">
-                        <XCircle className="h-8 w-8 text-white" />
+                      <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-orange-500 rounded-full">
+                        <XCircle className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-orange-700">아쉬워요!</p>
-                        <p className="text-orange-600">정답: {currentProblem.correctAnswer}</p>
+                        <p className="text-xl sm:text-2xl font-bold text-orange-700">아쉬워요!</p>
+                        <p className="text-sm sm:text-base text-orange-600">정답: {currentProblem.correctAnswer}</p>
                       </div>
                     </>
                   )}
@@ -164,7 +166,7 @@ export default function MathPage() {
         )}
       </Card>
 
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4 sm:mb-6">
         {shuffledOptions.map((option, index) => {
           const isSelected = selectedAnswer === option
           const isCorrectAnswer = option === currentProblem.correctAnswer
@@ -176,7 +178,7 @@ export default function MathPage() {
               key={index}
               onClick={() => handleAnswer(option)}
               disabled={showFeedback}
-              className={`h-20 text-3xl font-bold border-4 transition-all ${
+              className={`h-16 sm:h-20 text-2xl sm:text-3xl font-bold border-4 transition-all ${
                 showCorrect
                   ? "bg-green-500 border-green-600 text-white hover:bg-green-500"
                   : showWrong
@@ -186,10 +188,10 @@ export default function MathPage() {
                       : "bg-white border-blue-300 text-gray-800 hover:bg-blue-100 hover:border-blue-400"
               }`}
             >
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-1 sm:gap-2">
                 {option}
-                {showCorrect && <CheckCircle2 className="h-6 w-6" />}
-                {showWrong && <XCircle className="h-6 w-6" />}
+                {showCorrect && <CheckCircle2 className="h-5 w-5 sm:h-6 sm:w-6" />}
+                {showWrong && <XCircle className="h-5 w-5 sm:h-6 sm:w-6" />}
               </span>
             </Button>
           )
@@ -202,9 +204,9 @@ export default function MathPage() {
           <Button
             onClick={handleNext}
             size="lg"
-            className="bg-gradient-to-r from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold border-0 h-14 px-8 text-xl"
+            className="bg-gradient-to-r from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold border-0 h-12 sm:h-14 px-6 sm:px-8 text-lg sm:text-xl"
           >
-            다음 문제 <ArrowRight className="ml-2 h-6 w-6" />
+            다음 문제 <ArrowRight className="ml-2 h-5 w-5 sm:h-6 sm:w-6" />
           </Button>
         </div>
       )}

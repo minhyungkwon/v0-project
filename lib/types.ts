@@ -41,6 +41,8 @@ export interface MathProblem extends Problem {
 }
 
 export interface EnglishProblem extends Problem {
-  type: "vocabulary" | "phonics" | "sentence"
+  type: "vocabulary" | "phonics" | "sentence" | "emoji-word" | "word-translation"
   audio?: string
+  emoji?: string // Added emoji property for emoji-based questions
+  displayType?: "emoji" | "text" // Added displayType to distinguish question format
 }
